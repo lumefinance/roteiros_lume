@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiros de Vídeo — Lume Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto: #171717;
+  --areia: #D5D1C8;
+  --laranja: #FF5905;
+  --musgo: #6C6D5D;
+  --branco: #F4F4F4;
+  --bg: #0e0e0e;
+  --card: #161616;
+  --border: #252525;
+  --border2: #1e1e1e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--branco);font-family:'Inter',sans-serif;line-height:1.6;}
+
+/* HEADER */
+.hdr{background:var(--preto);border-bottom:1px solid var(--border);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-txt{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--branco);letter-spacing:-0.5px;}
+.logo-txt span{color:var(--musgo);font-weight:400;font-size:11px;display:block;letter-spacing:2.5px;text-transform:uppercase;margin-top:1px;}
+.hdr-tag{font-size:11px;color:var(--musgo);letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);padding:5px 12px;border-radius:20px;}
+
+/* HERO */
+.hero{padding:64px 48px 40px;max-width:1120px;margin:0 auto;}
+.overtag{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--laranja);margin-bottom:20px;}
+.overtag::before{content:'';display:block;width:20px;height:2px;background:var(--laranja);}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.05;letter-spacing:-1.5px;max-width:680px;margin-bottom:18px;}
+.hero h1 em{font-style:normal;color:var(--laranja);}
+.hero p{font-size:15px;color:var(--areia);opacity:.72;max-width:560px;line-height:1.8;}
+
+/* STATS BAR */
+.stats{max-width:1120px;margin:0 auto;padding:0 48px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.stat .lbl{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--musgo);margin-bottom:6px;}
+.stat .val{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--branco);}
+
+/* FRAMEWORK BOX */
+.fwbox{max-width:1120px;margin:0 auto 0;padding:0 48px 40px;}
+.fwinner{background:linear-gradient(135deg,rgba(255,89,5,.08) 0%,rgba(255,89,5,.03) 100%);border:1px solid rgba(255,89,5,.22);border-radius:14px;padding:26px 30px;}
+.fwtitle{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--laranja);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.fwtitle::after{content:'';flex:1;height:1px;background:rgba(255,89,5,.2);}
+.fwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;}
+.fwtag{background:rgba(255,89,5,.1);border:1px solid rgba(255,89,5,.2);border-radius:8px;padding:10px 14px;}
+.fwtag .ft{font-size:11px;font-weight:700;color:var(--laranja);margin-bottom:3px;}
+.fwtag .fd{font-size:11px;color:var(--areia);opacity:.65;line-height:1.5;}
+
+/* DIVIDER */
+.sec-div{max-width:1120px;margin:0 auto;padding:0 48px 0;}
+.sec-inner{border-top:1px solid var(--border);padding-top:48px;margin-bottom:32px;}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--laranja);margin-bottom:10px;}
+.sec-tag::before{content:'';display:block;width:18px;height:2px;background:var(--laranja);}
+.sec-h{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;letter-spacing:-.5px;color:var(--branco);margin-bottom:10px;}
+.sec-h em{font-style:normal;color:var(--laranja);}
+.sec-p{font-size:14px;color:var(--areia);opacity:.68;max-width:640px;line-height:1.8;}
+
+/* INSIGHT BOX */
+.ibox{max-width:1120px;margin:0 auto;padding:0 48px;}
+.iinner{background:rgba(255,89,5,.06);border:1px solid rgba(255,89,5,.2);border-radius:12px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start;margin-bottom:32px;}
+.iinner .ico{font-size:18px;margin-top:2px;flex-shrink:0;}
+.iinner .itxt .itit{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--laranja);margin-bottom:5px;}
+.iinner .itxt p{font-size:12.5px;color:var(--areia);opacity:.78;line-height:1.7;}
+.iinner .itxt p strong{color:var(--branco);}
+
+/* SCRIPTS CONTAINER */
+.scripts{max-width:1120px;margin:0 auto;padding:0 48px 56px;display:flex;flex-direction:column;gap:28px;}
+
+/* SCRIPT CARD */
+.sc{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .18s;}
+.sc:hover{border-color:rgba(255,89,5,.5);}
+
+/* CARD HEADER */
+.sch{padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.sch-l{display:flex;align-items:center;gap:14px;}
+.snum{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;flex-shrink:0;}
+.snum-o{background:var(--laranja);color:#fff;}
+.snum-g{background:var(--areia);color:var(--preto);}
+.sti h2{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--branco);margin-bottom:3px;}
+.sti p{font-size:12px;color:var(--areia);opacity:.55;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.b{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid;white-space:nowrap;}
+.bp{color:#93C5FD;border-color:rgba(147,197,253,.3);background:rgba(147,197,253,.07);}
+.bd{color:var(--areia);border-color:rgba(213,209,200,.22);background:rgba(213,209,200,.05);}
+.be{color:#86EFAC;border-color:rgba(134,239,172,.28);background:rgba(134,239,172,.05);}
+.bs{color:var(--laranja);border-color:rgba(255,89,5,.3);background:rgba(255,89,5,.07);}
+.bfw{color:#F9A8D4;border-color:rgba(249,168,212,.28);background:rgba(249,168,212,.05);}
+
+/* FRAMEWORK BADGE no card */
+.fw-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--musgo);border:1px solid var(--border);padding:3px 10px;border-radius:20px;margin-top:6px;}
+
+/* CARD BODY */
+.scb{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.col-s{padding:24px 28px;border-right:1px solid var(--border);}
+.col-n{padding:24px 28px;}
+.collbl{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--musgo);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.collbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ROTEIRO BLOCKS */
+.rb{margin-bottom:18px;}
+.rlbl{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.rlbl.hook{color:var(--laranja);}
+.rlbl.dev{color:#93C5FD;}
+.rlbl.proof{color:#86EFAC;}
+.rlbl.cta{color:#FDE68A;}
+.rlbl.obj{color:#F9A8D4;}
+.rlbl.loop{color:#C4B5FD;}
+.rt{font-size:14px;line-height:1.75;color:var(--branco);opacity:.85;font-style:italic;padding-left:12px;border-left:2px solid var(--border);}
+.rt.hi{border-left-color:var(--laranja);font-style:normal;font-size:15px;font-weight:500;opacity:1;}
+.rt.hi2{border-left-color:#93C5FD;font-style:normal;font-size:14.5px;font-weight:500;opacity:1;}
+.rt.loop-style{border-left-color:#C4B5FD;font-style:italic;opacity:.9;}
+
+/* TIMING PILL */
+.timing{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:rgba(255,89,5,.1);color:var(--laranja);border:1px solid rgba(255,89,5,.2);padding:2px 8px;border-radius:20px;margin-bottom:6px;}
+
+/* NOTES */
+.ni{display:flex;gap:10px;margin-bottom:13px;align-items:flex-start;}
+.nico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px;}
+.nico.c{background:rgba(147,197,253,.13);}
+.nico.d{background:rgba(255,89,5,.11);}
+.nico.e{background:rgba(134,239,172,.1);}
+.nico.y{background:rgba(253,230,138,.1);}
+.nico.p{background:rgba(249,168,212,.1);}
+.nico.v{background:rgba(196,181,253,.1);}
+.ntit{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--musgo);margin-bottom:2px;}
+.ndsc{font-size:12.5px;color:var(--areia);opacity:.72;line-height:1.6;}
+
+/* OBJETIVO STRIP */
+.os{padding:14px 28px;background:rgba(255,89,5,.05);border-top:1px solid rgba(255,89,5,.18);display:flex;align-items:flex-start;gap:10px;}
+.os .olbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--laranja);white-space:nowrap;margin-top:2px;}
+.os .otxt{font-size:12.5px;color:var(--areia);opacity:.72;line-height:1.6;}
+
+/* PRAÇA MAP */
+.pmap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:32px;}
+.pmaplbl{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--musgo);margin-bottom:14px;}
+.pmapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;}
+.pmapitem{background:#111;border:1px solid var(--border2);border-radius:9px;padding:13px 15px;}
+.pmapitem .pt{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.pmapitem .pd{font-size:11.5px;color:var(--areia);opacity:.65;line-height:1.55;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 48px;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+footer p{font-size:11px;color:var(--musgo);}
+
+@media(max-width:768px){
+  .hdr,.hero,.stats,.fwbox,.scripts,.sec-div,.ibox{padding-left:20px;padding-right:20px;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .scb{grid-template-columns:1fr;}
+  .col-s{border-right:none;border-bottom:1px solid var(--border);}
+  .sch{flex-direction:column;}
+  .badges{justify-content:flex-start;}
+  footer{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <img src="/mnt/project/LUME_BRANCOLARANJA3x.png" style="height:36px;width:auto;" alt="Lume Finance" onerror="this.style.display='none'">
+    <div class="logo-txt">Lume <span>Finance</span></div>
+  </div>
+  <div class="hdr-tag">Série de Ads · 2026</div>
+</header>
+
+<section class="hero">
+  <div class="overtag">Meta Ads · LinkedIn · Tráfego Pago</div>
+  <h1>16 Roteiros para<br><em>Aquisição de Clientes</em><br>— Home Equity</h1>
+  <p>Série revisada com os frameworks de maior conversão do mundo em 2026. Cada roteiro calibrado por psicologia de hook, funil e praça.</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="lbl">Produto</div><div class="val">Home Equity (CGI)</div></div>
+  <div class="stat"><div class="lbl">Ticket alvo</div><div class="val">R$ 300.000+</div></div>
+  <div class="stat"><div class="lbl">Mínimo de operação</div><div class="val">R$ 50.000</div></div>
+  <div class="stat"><div class="lbl">CTA único</div><div class="val">Preencher formulário</div></div>
+</div>
+
+<div class="fwbox">
+  <div class="fwinner">
+    <div class="fwtitle">Frameworks aplicados nessa série · baseados em $1B+ em adspend analisado</div>
+    <div class="fwgrid">
+      <div class="fwtag"><div class="ft">Confession</div><div class="fd">Começa admitindo algo verdadeiro e inesperado. Cria confiança imediata.</div></div>
+      <div class="fwtag"><div class="ft">Bold Claim</div><div class="fd">Afirmação forte e específica nos primeiros 3s. Para o scroll por contraste.</div></div>
+      <div class="fwtag"><div class="ft">PAS</div><div class="fd">Problem → Agitation → Solution. Ideal para serviços financeiros com dor clara.</div></div>
+      <div class="fwtag"><div class="ft">Open Loop</div><div class="fd">Hook que abre uma pergunta que só é respondida no final. Maximiza retenção.</div></div>
+      <div class="fwtag"><div class="ft">BAB</div><div class="fd">Before → After → Bridge. Storytelling de transformação comprimido.</div></div>
+      <div class="fwtag"><div class="ft">Qualificação direta</div><div class="fd">Valores e condições no hook. IA do Meta lê e entrega para o perfil certo.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SÉRIE 1 ═══════════════════════════ -->
+<div class="sec-div" style="padding-top:48px;">
+  <div class="sec-inner">
+    <div class="sec-tag">Série 1 · Fundação</div>
+    <div class="sec-h">Roteiros de <em>Base e Autoridade</em></div>
+    <div class="sec-p">Os roteiros estruturais da marca — base de toda a estratégia. Cada um ataca um ângulo diferente: dor, educação, prova, medo, oportunidade. Constroem autoridade e geram leads qualificados em topo e meio de funil.</div>
+  </div>
+</div>
+
+<div class="scripts">
+
+<!-- 01 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">01</div>
+      <div class="sti">
+        <h2>O Banco Te Disse Não</h2>
+        <p>Framework: Bold Claim + PAS · dor de negativa bancária</p>
+        <div class="fw-badge">🧠 Pattern Interrupt · confronto direto</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta + LinkedIn</span>
+      <span class="b bd">30 seg</span>
+      <span class="b bs">Bold Claim · PAS</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 3s · hook</div>
+        <div class="rlbl hook">🎣 Bold Claim + Pattern Interrupt</div>
+        <div class="rt hi">"O banco te disse não. A gente vai te dizer como."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">4 – 10s · problema + agitação</div>
+        <div class="rlbl dev">⚡ PAS — Problema</div>
+        <div class="rt">"Você tem um imóvel. O banco não quer saber disso — quer saber do seu faturamento, do seu score, da sua burocracia."</div>
+      </div>
+      <div class="rb">
+        <div class="rlbl obj">🔥 PAS — Agitação</div>
+        <div class="rt">"E enquanto isso, o seu negócio para. A oportunidade passa. A dívida cresce."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">11 – 22s · solução</div>
+        <div class="rlbl proof">✅ PAS — Solução</div>
+        <div class="rt">"Na Lume Finance, a gente olha pro seu imóvel — não pro seu score. Se ele vale acima de 200 mil, você tem crédito. Taxa baixa. Prazo longo. E o imóvel continua sendo seu."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">23 – 30s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário aqui embaixo. A gente entra em contato e analisa o seu caso."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Hook — entrega crucial</div><div class="ndsc">"O banco te disse não" pausado, quase em tom de confronto. Olhar fixo na câmera. 1 segundo de silêncio depois da frase — deixa o peso cair antes de continuar.</div></div></div>
+      <div class="ni"><div class="nico c">📹</div><div><div class="ntit">Câmera</div><div class="ndsc">Close no rosto no hook. Pode abrir levemente no corpo do roteiro. Volta ao close no CTA.</div></div></div>
+      <div class="ni"><div class="nico e">✂️</div><div><div class="ntit">Edição</div><div class="ndsc">Corte seco entre "não" e "A gente vai te dizer como" — o corte intensifica o contraste. Sem música no hook; entra só depois da virada.</div></div></div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen</div><div class="ndsc">Na agitação: "Score? Faturamento? Burocracia?" aparece em texto na tela enquanto fala. Visualiza a frustração do espectador.</div></div></div>
+      <div class="ni"><div class="nico p">🎯</div><div><div class="ntit">Público</div><div class="ndsc">Ideal para quem já pesquisou crédito e foi negado. Retargeting de visitantes do site + topo frio com interesse em "empréstimo empresarial".</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Ativar quem já levou negativa. O "não" do banco é a experiência emocional mais forte dessa audiência — esse roteiro ressoa antes mesmo da frase terminar.</div></div>
+</div>
+
+<!-- 02 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">02</div>
+      <div class="sti">
+        <h2>Você Tem Um Ativo Dormindo</h2>
+        <p>Framework: Open Loop + Curiosity Gap · patrimônio não aproveitado</p>
+        <div class="fw-badge">🧠 Curiosity Gap · revelação de informação exclusiva</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta + LinkedIn</span>
+      <span class="b bd">35 seg</span>
+      <span class="b bs">Open Loop · Educativo</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 3s · hook</div>
+        <div class="rlbl hook">🎣 Open Loop — curiosidade</div>
+        <div class="rt hi">"Tem uma linha de crédito que a maioria dos empresários brasileiros nem sabe que existe. E provavelmente você se qualifica."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">4 – 8s · manter o loop aberto</div>
+        <div class="rlbl loop">🔄 Loop sustentado</div>
+        <div class="rt loop-style">"Não é financiamento. Não é consórcio. Não é cheque especial. É algo muito melhor — e você já tem o que precisa pra acessar."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">9 – 24s · resolver o loop</div>
+        <div class="rlbl dev">⚡ Revelação</div>
+        <div class="rt">"Se você tem um imóvel acima de 200 mil reais, você pode usar ele como garantia pra pegar crédito com taxa a partir de 0,89% ao mês. Chama Home Equity — e aqui no Brasil ainda é pouco usado, justamente por isso a maioria não conhece."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">25 – 35s · diferencial + ação</div>
+        <div class="rlbl proof">✅ Diferencial</div>
+        <div class="rt">"Na Lume Finance, a gente estrutura essa operação do zero. Com agilidade. Sem você precisar sair do lugar."</div>
+      </div>
+      <div class="rb">
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel? Preenche o formulário — a gente analisa e te conta exatamente o que você pode acessar."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Entonação do hook</div><div class="ndsc">Tom de quem vai contar um segredo importante. Leve inclinação pra câmera. "Provavelmente você se qualifica" — dito devagar, deixando a curiosidade crescer.</div></div></div>
+      <div class="ni"><div class="nico v">🔄</div><div><div class="ntit">Loop na edição</div><div class="ndsc">A frase "Não é X. Não é Y. Não é Z." pode ter cortes rápidos com textos na tela — aumenta a retenção enquanto o espectador espera a resposta.</div></div></div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen</div><div class="ndsc">"HOME EQUITY" aparece em destaque grande quando revelar o nome. É a resolução do loop — precisa ter peso visual.</div></div></div>
+      <div class="ni"><div class="nico e">✂️</div><div><div class="ntit">Retenção</div><div class="ndsc">Esse formato open loop tem retenção média 40% maior que hooks diretos — o espectador fica até o fim pra fechar o loop. Não resolva o loop cedo demais.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Atingir quem tem imóvel mas nunca considerou home equity. O open loop força a retenção até a revelação, gerando leads mais educados e com maior intenção de compra.</div></div>
+</div>
+
+<!-- 03 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">03</div>
+      <div class="sti">
+        <h2>O Empresário e a Dívida Cara</h2>
+        <p>Framework: BAB (Before-After-Bridge) · storytelling com números reais</p>
+        <div class="fw-badge">🧠 Proof by Numbers · transformação verificável</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Feed + Reels</span>
+      <span class="b bd">50 seg</span>
+      <span class="b bs">BAB · Storytelling</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 4s · hook</div>
+        <div class="rlbl hook">🎣 Bold Claim com números</div>
+        <div class="rt hi">"Um cliente chegou aqui pagando 8% ao mês. Saiu pagando 1,1%."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">5 – 12s · before</div>
+        <div class="rlbl dev">⚡ BAB — Before</div>
+        <div class="rt">"Empresário sufocado — capital de giro bancário corroendo o lucro todo mês. Tinha um imóvel comercial no nome. Nunca tinha pensado em usar."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">13 – 30s · bridge</div>
+        <div class="rlbl proof">✅ BAB — Bridge</div>
+        <div class="rt">"A gente sentou com ele, entendeu o fluxo de caixa, estruturou a operação de Home Equity. Em poucas semanas: crédito aprovado, dívida cara quitada, e ainda sobrou capital pra reinvestir. O imóvel? Continuou sendo dele."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">31 – 42s · after</div>
+        <div class="rlbl obj">🏆 BAB — After</div>
+        <div class="rt">"O custo financeiro dele caiu mais de 80%. O negócio respirou. Hoje ele é um dos nossos clientes mais satisfeitos — e a operação se pagou no primeiro trimestre."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">43 – 50s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Se você tá pagando juros absurdos e tem um imóvel, preenche o formulário. A gente analisa se faz sentido pra você — sem compromisso."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen obrigatório</div><div class="ndsc">"8% a.m." em vermelho e "1,1% a.m." em verde aparecem em destaque no hook — contraste visual antes mesmo de explicar. O número é o hook real.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Entonação narrativa</div><div class="ndsc">História contada de forma natural — como numa conversa de mesa, não numa apresentação. "Nunca tinha pensado em usar" com leve incredulidade na voz.</div></div></div>
+      <div class="ni"><div class="nico e">✂️</div><div><div class="ntit">Versões A/B</div><div class="ndsc">Gravar 3 versões trocando o setor do cliente: construção, varejo, serviços. Testar qual setor gera mais CTR no segmento de campanha correspondente.</div></div></div>
+      <div class="ni"><div class="nico p">🎯</div><div><div class="ntit">Funil</div><div class="ndsc">Funciona muito bem em meio de funil — pessoas que já conhecem home equity mas precisam de prova social pra dar o próximo passo.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Prova social com número concreto no hook. O contraste 8% → 1,1% é autoexplicativo — o espectador entende o valor antes de ouvir uma palavra sobre o produto.</div></div>
+</div>
+
+<!-- 04 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">04</div>
+      <div class="sti">
+        <h2>Por Que a Taxa É Tão Baixa?</h2>
+        <p>Framework: Educativo + Autoridade · quebra de objeção "bom demais"</p>
+        <div class="fw-badge">🧠 Authority + Objection Handling · constrói confiança racional</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">LinkedIn · Meta Feed</span>
+      <span class="b bd">55 seg</span>
+      <span class="b bs">Educativo · Autoridade</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 4s · hook</div>
+        <div class="rlbl hook">🎣 Curiosity Gap — pergunta que incomoda</div>
+        <div class="rt hi">"Por que o Home Equity tem taxa tão mais baixa que o resto do mercado? Vou te explicar em 40 segundos."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">5 – 28s · educação</div>
+        <div class="rlbl dev">⚡ Mecanismo</div>
+        <div class="rt">"Quando você coloca um imóvel como garantia, o risco do credor cai quase a zero. Com risco menor, a taxa cai junto. É matemática financeira pura. Por isso você consegue 1% ao mês enquanto cheque especial cobra 10%, 12% — às vezes mais. E o imóvel não vai a leilão do nada — existe um processo legal extenso. Mas essa garantia real é o que muda completamente o jogo."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">29 – 46s · prova + diferencial</div>
+        <div class="rlbl proof">✅ Diferencial Lume</div>
+        <div class="rt">"Na Lume Finance, a gente já estruturou centenas de operações desse tipo. E sabe o que a gente descobriu? A maior barreira não é elegibilidade — é informação. A maioria dos empresários que se qualifica simplesmente não sabia que essa modalidade existia."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">47 – 55s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel acima de 200 mil? Preenche o formulário. A gente analisa quanto crédito você pode acessar."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">"40 segundos" no hook</div><div class="ndsc">Anunciar o tempo cria comprometimento de atenção — o espectador fica porque sabe que é curto. Técnica validada por estudos de retenção de vídeo.</div></div></div>
+      <div class="ni"><div class="nico c">📹</div><div><div class="ntit">Apoio visual</div><div class="ndsc">Lousa ou tablet ao lado para ilustrar "1% vs 12%". Torna o educativo visualmente diferente dos outros vídeos — quebra de padrão no feed.</div></div></div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen comparativo</div><div class="ndsc">"Cheque especial: 12% a.m." em vermelho vs "Home Equity: 1% a.m." em verde. Esse gráfico simples é mais persuasivo que qualquer copy.</div></div></div>
+      <div class="ni"><div class="nico p">💼</div><div><div class="ntit">LinkedIn</div><div class="ndsc">Tom mais técnico/formal neste vídeo — perfeito para LinkedIn onde o usuário está em modo profissional. Evitar gírias. Manter autoridade.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Quebrar "parece bom demais pra ser verdade". Quem entende o mecanismo vira lead qualificado — já chegou ao formulário com a principal objeção resolvida.</div></div>
+</div>
+
+<!-- 05 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">05</div>
+      <div class="sti">
+        <h2>Quanto Você Pode Acessar?</h2>
+        <p>Framework: Qualificação por valor + simulação mental imediata</p>
+        <div class="fw-badge">🧠 Mental Simulation · o espectador calcula o próprio número</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Reels · Stories</span>
+      <span class="b bd">22 seg</span>
+      <span class="b bs">Qualificação · Direto</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 3s · hook</div>
+        <div class="rlbl hook">🎣 Pergunta direta com número</div>
+        <div class="rt hi">"Imóvel de 500 mil reais. Você sabe quanto crédito consegue tirar disso?"</div>
+      </div>
+      <div class="rb">
+        <div class="timing">4 – 14s · resposta + mecanismo</div>
+        <div class="rlbl dev">⚡ Resposta</div>
+        <div class="rt">"Até 300 mil reais — 60% do valor do imóvel — com taxa a partir de 0,89% ao mês e o imóvel continuando sendo seu. Na Lume Finance, a gente estrutura essa operação. Capital de giro, expansão, quitar dívida cara."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">15 – 22s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário aqui embaixo e descobre quanto você pode acessar."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">Motion graphic obrigatório</div><div class="ndsc">"R$ 500K → R$ 300K" com seta animada. Aparece ao mesmo tempo que a fala. Esse visual faz o espectador fazer a conta mental com o próprio imóvel.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Pausa no hook</div><div class="ndsc">"Você sabe quanto crédito consegue tirar disso?" — dito com pausa de 1 segundo depois, antes de responder. Esse silêncio é onde o espectador para de rolar.</div></div></div>
+      <div class="ni"><div class="nico e">🔄</div><div><div class="ntit">Variações A/B</div><div class="ndsc">Versão A: "Imóvel de 200K → 120K". Versão B: "Imóvel de 500K → 300K". Versão C: "Imóvel de 1M → 600K". Cada uma qualifica um perfil diferente de patrimônio.</div></div></div>
+      <div class="ni"><div class="nico c">📱</div><div><div class="ntit">Formato</div><div class="ndsc">9:16 vertical para Stories e Reels. O mais curto da série — máximo alcance frio com mínimo investimento por impressão.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Simulação mental instantânea. O espectador substitui "500K" pelo valor do próprio imóvel e calcula automaticamente o potencial dele. Alta taxa de parada no scroll.</div></div>
+</div>
+
+<!-- 06 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">06</div>
+      <div class="sti">
+        <h2>Velocidade Como Diferencial</h2>
+        <p>Framework: Contrast Hook · mercado lento vs. Lume rápida</p>
+        <div class="fw-badge">🧠 Contrast · crítica ao mercado para elevar o diferencial</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta + LinkedIn</span>
+      <span class="b bd">30 seg</span>
+      <span class="b bs">Contrast · Direto</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 4s · hook</div>
+        <div class="rlbl hook">🎣 Contrast Hook — crítica ao padrão do mercado</div>
+        <div class="rt hi">"Home Equity que demora 6 meses não é solução. É mais um problema pra empilhar."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">5 – 16s · agitação + virada</div>
+        <div class="rlbl dev">⚡ Agitação</div>
+        <div class="rt">"A maioria das operações no mercado é lenta, burocrática, cheia de atrito. E empresário que precisa de capital não pode esperar meses enquanto o concorrente avança."</div>
+      </div>
+      <div class="rb">
+        <div class="rlbl proof">✅ Virada — Lume</div>
+        <div class="rt">"Na Lume, a gente construiu um processo diferente. A gente já fez dezenas de operações e conhece cada etapa — onde trava, como destravar, como acelerar."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">17 – 30s · credencial + ação</div>
+        <div class="rlbl obj">🏆 Credencial</div>
+        <div class="rt">"Não prometemos prazo milagroso. Prometemos o processo mais eficiente possível — com transparência em cada etapa."</div>
+      </div>
+      <div class="rb">
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário. A gente entra em contato e já te diz o que é possível no seu caso."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Hook com expressão de contrariedade</div><div class="ndsc">"Não é solução. É mais um problema" — dito com leve irritação genuína. Não exagerar. O espectador que já pesquisou home equity e travou se reconhece instantaneamente.</div></div></div>
+      <div class="ni"><div class="nico e">✂️</div><div><div class="ntit">Virada de energia</div><div class="ndsc">Depois da crítica ao mercado, a energia sobe ao falar da Lume. A mudança de tom marca a transição entre "problema" e "solução" sem precisar de legenda.</div></div></div>
+      <div class="ni"><div class="nico p">🎯</div><div><div class="ntit">Retargeting ideal</div><div class="ndsc">Excelente para quem já pesquisou home equity e não fechou — pesquisou no Google, visitou concorrente, consultou banco. Esse vídeo fala com eles diretamente.</div></div></div>
+      <div class="ni"><div class="nico c">💡</div><div><div class="ntit">Honestidade que converte</div><div class="ndsc">"Não prometemos prazo milagroso" é um anti-claim — e funciona melhor que qualquer promessa exagerada. Constrói confiança real.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Diferenciação clara contra a lentidão do mercado. O espectador que já teve experiência ruim com outros players sente que a Lume entende o problema dele.</div></div>
+</div>
+
+<!-- 07 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">07</div>
+      <div class="sti">
+        <h2>O Imóvel Não Vai a Leilão Assim</h2>
+        <p>Framework: Confession + Empathy · medo emocional principal da categoria</p>
+        <div class="fw-badge">🧠 Fear Reversal · humaniza e converte indecisos</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Feed · LinkedIn</span>
+      <span class="b bd">50 seg</span>
+      <span class="b bs">Confession · Empathy</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Confession Hook — admite o medo antes de rebater</div>
+        <div class="rt hi">"Medo de perder o imóvel — eu entendo. É uma preocupação legítima. Mas você provavelmente não sabe como isso funciona de verdade."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 26s · educação + empatia</div>
+        <div class="rlbl dev">⚡ Realidade do processo</div>
+        <div class="rt">"Sim, Home Equity tem garantia real — é o imóvel. Mas existe um processo legal extenso antes de qualquer ação sobre ele. Meses. Notificações. Instâncias. E mais importante: o nosso trabalho começa muito antes de qualquer risco. A gente estrutura a operação dentro do que o seu negócio aguenta pagar. A gente não aprova crédito pra te afundar — aprova pra te tirar do buraco ou te ajudar a crescer."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">27 – 42s · humanização</div>
+        <div class="rlbl proof">✅ Humanização</div>
+        <div class="rt">"A gente conhece cada cliente pelo nome. Antes de fechar qualquer operação, a gente entende a situação, o fluxo de caixa, o objetivo. Não é crédito automático — é crédito inteligente."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">43 – 50s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário. Conversa com a gente — sem compromisso nenhum. A gente avalia se faz sentido pra você."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom — o mais humano da série</div><div class="ndsc">"Eu entendo" deve ter empatia genuína — não é protocolo de vendedor. Leve inclinação de cabeça, quase um aceno. Esse vídeo vende confiança, não produto.</div></div></div>
+      <div class="ni"><div class="nico c">📹</div><div><div class="ntit">Câmera</div><div class="ndsc">Pode ter leve sorriso compassivo no hook. Evitar braços cruzados ou postura defensiva — linguagem corporal aberta durante todo o vídeo.</div></div></div>
+      <div class="ni"><div class="nico p">🎯</div><div><div class="ntit">Retargeting de alta intenção</div><div class="ndsc">Perfeito para quem visitou o site mas não preencheu o formulário. É o medo emocional que os parou — esse vídeo desbloqueio direto na objeção.</div></div></div>
+      <div class="ni"><div class="nico e">⚖️</div><div><div class="ntit">Atenção legal</div><div class="ndsc">Não detalhar o processo jurídico especificamente. Manter no campo do processo e da segurança — validar com jurídico os limites do que pode ser dito.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Quebrar o maior medo emocional da categoria. O Confession Hook ("eu entendo") desativa a defesa do espectador antes de qualquer argumento — é o vídeo que converte os indecisos.</div></div>
+</div>
+
+</div><!-- /scripts série 1 -->
+
+<!-- ═══════════════════════════════ SÉRIE 2 ═══════════════════════════ -->
+<div class="sec-div">
+  <div class="sec-inner">
+    <div class="sec-tag">Série 2 · Qualificação Direta</div>
+    <div class="sec-h">Roteiros de <em>Qualificação por Valor</em></div>
+    <div class="sec-p">Citar valores concretos no hook faz o Meta Ads (via IA de leitura de vídeo) entregar automaticamente para quem tem o perfil certo — sem depender apenas da configuração de campanha.</div>
+  </div>
+</div>
+
+<div class="ibox">
+  <div class="iinner">
+    <div class="ico">💡</div>
+    <div class="itxt">
+      <div class="itit">Por que valores no vídeo funcionam como segmentação no Meta 2025–26</div>
+      <p>O Meta usa IA para analisar <strong>o áudio, a legenda e os textos on-screen do vídeo</strong> e entrega para audiências com maior probabilidade de conversão. Quando você fala "imóvel acima de R$600K" ou "precisa de R$300K", o algoritmo correlaciona com sinais de renda e patrimônio. É <strong>segmentação feita pelo criativo</strong> — não só pela configuração de público.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scripts">
+
+<!-- 08 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-g">08</div>
+      <div class="sti">
+        <h2>De Quanto Você Precisa?</h2>
+        <p>Framework: Escada de identificação · hook que chama pelo valor exato</p>
+        <div class="fw-badge">🧠 Identification Hook · espectador se reconhece no número</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Reels · Stories</span>
+      <span class="b bd">20 seg</span>
+      <span class="b bs">Qualificação · Ultra-direto</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Escada de valor — identificação</div>
+        <div class="rt hi">"De quanto você precisa? 100 mil? 200 mil? 500 mil? Se você tem um imóvel — eu consigo resolver."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 15s · solução</div>
+        <div class="rlbl dev">⚡ Mecanismo rápido</div>
+        <div class="rt">"Na Lume Finance, a gente usa seu imóvel como garantia e libera até 60% do valor dele em crédito — com taxa baixa, prazo longo, sem vender o bem."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">16 – 20s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário aqui embaixo. A gente entra em contato e analisa o seu caso."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen — cada valor</div><div class="ndsc">Cada número aparece na tela enquanto fala: "R$ 100K" → "R$ 200K" → "R$ 500K". 1 segundo cada. O espectador para quando vê o número que corresponde à necessidade dele.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Pausa após "eu consigo resolver"</div><div class="ndsc">Essa frase deve ser dita com confiança absoluta e seguida de 0.5s de pausa. É o momento de maior conversão — o espectador precisa acreditar antes de ouvir o como.</div></div></div>
+      <div class="ni"><div class="nico e">🔄</div><div><div class="ntit">3 versões A/B obrigatórias</div><div class="ndsc">Versão A: termina em "200K". Versão B: termina em "500K". Versão C: termina em "1 milhão". Cada uma qualifica um perfil diferente — rodar as 3 simultaneamente.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">O mais simples e direto da série. Alta taxa de parada porque o espectador está sempre procurando o número que representa a necessidade dele. Topo de funil frio com máximo alcance.</div></div>
+</div>
+
+<!-- 09 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-g">09</div>
+      <div class="sti">
+        <h2>Tem Imóvel Acima de X? Eu Resolvo.</h2>
+        <p>Framework: Dupla qualificação — crédito desejado + valor do imóvel</p>
+        <div class="fw-badge">🧠 Double Qualifier · filtra por 2 variáveis ao mesmo tempo</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Feed · LinkedIn</span>
+      <span class="b bd">30 seg</span>
+      <span class="b bs">Qualificação Dupla · Autoridade</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Dupla qualificação — crédito + imóvel</div>
+        <div class="rt hi">"Precisa de 300 mil reais e tem um imóvel acima de 600 mil? Eu resolvo o seu problema."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 20s · mecanismo</div>
+        <div class="rlbl dev">⚡ Como funciona</div>
+        <div class="rt">"A Lume Finance usa seu imóvel como garantia pra liberar crédito com taxa muito abaixo do mercado. Sem burocracia absurda. Com agilidade real. A gente já estruturou operações de 50 mil a mais de 2 milhões de reais — e o imóvel continua sendo seu."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">21 – 26s · qualificação</div>
+        <div class="rlbl proof">✅ Qualificação</div>
+        <div class="rt">"Se o imóvel está no seu nome — residencial ou comercial — e você precisa de capital, a gente tem uma solução pra você."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">27 – 30s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Preenche o formulário. Dois minutos. A gente entra em contato."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen duplo</div><div class="ndsc">"R$ 300K necessário / Imóvel R$ 600K+" em texto na tela durante o hook. Reforça a qualificação para o algoritmo E para o espectador que se encaixa.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">"Eu resolvo" — postura</div><div class="ndsc">Dito olhando diretamente na câmera, sem desviar. É afirmação — não promessa. Braços abertos, postura confiante. Esse momento é o coração do vídeo.</div></div></div>
+      <div class="ni"><div class="nico e">🔄</div><div><div class="ntit">3 tickets diferentes</div><div class="ndsc">Versão A: "50K / imóvel 200K". Versão B: "300K / imóvel 600K". Versão C: "1M / imóvel 2M". Cada versão atinge um ticket diferente — fundamental para testar.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Qualificação simultânea por crédito desejado E valor de imóvel. O Meta lê os dois números e entrega para o perfil exato. CPL mais alto, mas lead muito mais qualificado.</div></div>
+</div>
+
+<!-- 10 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-g">10</div>
+      <div class="sti">
+        <h2>O Empresário Que Virou o Jogo</h2>
+        <p>Framework: BAB + valores reais embutidos · qualificação via storytelling</p>
+        <div class="fw-badge">🧠 Proof Numbers + BAB · storytelling que qualifica via narrativa</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta Feed · LinkedIn</span>
+      <span class="b bd">45 seg</span>
+      <span class="b bs">BAB · Storytelling</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Bold numbers hook</div>
+        <div class="rt hi">"Um cliente precisava de 400 mil reais. Tinha imóvel comercial avaliado em 900 mil. Em poucas semanas, o dinheiro estava na conta."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 22s · before + bridge</div>
+        <div class="rlbl dev">⚡ BAB — Before</div>
+        <div class="rt">"Ele estava sufocado: capital de giro esgotado, oportunidade de expansão na frente, nenhum banco na velocidade que ele precisava. Quando chegou na Lume, a gente analisou o imóvel, entendeu o fluxo, estruturou a operação. Taxa de 1,1% ao mês — menos da metade do que ele pagava antes."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">23 – 37s · after</div>
+        <div class="rlbl proof">🏆 BAB — After</div>
+        <div class="rt">"Ele expandiu. Contratou. A operação se pagou no primeiro trimestre. O imóvel continuou sendo dele. E hoje é um dos nossos clientes mais satisfeitos."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">38 – 45s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Se você tem imóvel acima de 300 mil e precisa de capital, preenche o formulário. A gente analisa e te conta o que é possível."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen: R$400K + R$900K</div><div class="ndsc">Os números do hook aparecem grandes na tela. São o hook real — a voz é só confirmação. Depois: comparativo "antes 2,8% a.m. / depois 1,1% a.m."</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Narrativa — ritmo</div><div class="ndsc">Hook rápido e factual. História com ritmo de conversa de mesa. A virada ("expandiu, contratou") com energia genuína — não performática.</div></div></div>
+      <div class="ni"><div class="nico p">🤖</div><div><div class="ntit">IA do Meta — sinais no vídeo</div><div class="ndsc">"Imóvel comercial 900 mil", "400 mil de crédito", "expansão de negócio" — 3 sinais que o algoritmo usa para entregar a empresários com imóvel comercial de alto valor.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Combina storytelling com qualificação embutida. Os valores reais no hook funcionam como filtro para o algoritmo enquanto a história cria identificação emocional — dupla conversão.</div></div>
+</div>
+
+<!-- 11 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-g">11</div>
+      <div class="sti">
+        <h2>Você Pagou Mais de 2% ao Mês Esse Ano?</h2>
+        <p>Framework: Discomfort Hook + cálculo de custo de inação</p>
+        <div class="fw-badge">🧠 Cost of Inaction · torna o status quo insuportável</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta + LinkedIn</span>
+      <span class="b bd">35 seg</span>
+      <span class="b bs">Discomfort · Qualificação</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Discomfort Hook — diagnóstico doloroso</div>
+        <div class="rt hi">"Você está pagando mais de 2% ao mês de juros no seu negócio? Então você está literalmente jogando dinheiro fora."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 20s · cálculo + solução</div>
+        <div class="rlbl dev">⚡ Cálculo do custo de inação</div>
+        <div class="rt">"A diferença entre pagar 2% e pagar 1% ao mês em 300 mil reais é R$ 36.000 por ano voltando pro seu bolso. Todo ano. Se você tem imóvel acima de 200 mil reais, você pode acessar crédito a partir de 0,89% ao mês usando esse imóvel como garantia."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">21 – 30s · prova</div>
+        <div class="rlbl proof">✅ Credencial</div>
+        <div class="rt">"A Lume Finance já estruturou dezenas de operações desse tipo. A gente sabe fazer isso rápido e bem feito."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">31 – 35s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel e quer parar de pagar juros absurdos? Preenche o formulário."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen: R$ 36.000/ano</div><div class="ndsc">Esse número é o coração do vídeo. Deve aparecer em destaque grande — deixar visível por 2 segundos completos. O espectador faz a conta mental com o próprio valor.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom — diagnóstico, não ataque</div><div class="ndsc">"Jogando dinheiro fora" dito como constatação empática, não julgamento. Quem paga 2%+ deve sentir que a Lume está do lado dele, não criticando.</div></div></div>
+      <div class="ni"><div class="nico p">💼</div><div><div class="ntit">LinkedIn</div><div class="ndsc">Melhor fit para LinkedIn — argumento financeiro/racional performa muito bem com gestores e CFOs. Pode ser levemente mais formal na entrega.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Qualifica quem já tem crédito caro ativo. O cálculo concreto (R$36K/ano) torna o custo de inação visível e urgente. Quem se encaixa no perfil sente urgência real para agir.</div></div>
+</div>
+
+</div><!-- /scripts série 2 -->
+
+<!-- ═══════════════════════════════ SÉRIE 3 ═══════════════════════════ -->
+<div class="sec-div">
+  <div class="sec-inner">
+    <div class="sec-tag">Série 3 · Segmentação Geográfica</div>
+    <div class="sec-h">Roteiros por <em>Praça e Região</em></div>
+    <div class="sec-p">Menção explícita à cidade ou estado — amplifica a relevância ("ele está falando comigo"), reforça entrega geográfica e explora o orgulho local do empresário. Cada praça calibrada para seu perfil econômico.</div>
+  </div>
+</div>
+
+<div class="ibox">
+  <div class="pmap">
+    <div class="pmaplbl">Mapa de Praças · Critérios de Seleção</div>
+    <div class="pmapgrid">
+      <div class="pmapitem"><div class="pt" style="color:#FF5905;">São Paulo Capital</div><div class="pd">31% do PIB nacional. Maior concentração de empresários com imóvel. Alta competição — diferenciar pela velocidade e taxa.</div></div>
+      <div class="pmapitem"><div class="pt" style="color:#FF5905;">Interior SP</div><div class="pd">Campinas, Ribeirão, SJC, Sorocaba, Jundiaí, Santos. Imóveis valorizados, empresários sub-impactados por fintechs.</div></div>
+      <div class="pmapitem"><div class="pt" style="color:#93C5FD;">Minas Gerais</div><div class="pd">BH + Uberlândia (13ª mais procurada por investidores). Forte em indústria, agro. Imóvel comercial com alto valor.</div></div>
+      <div class="pmapitem"><div class="pt" style="color:#86EFAC;">Espírito Santo</div><div class="pd">Vitória, Vila Velha, Serra, Linhares. Praça sub-explorada por fintechs — CPL mais baixo, alto PIB per capita.</div></div>
+      <div class="pmapitem"><div class="pt" style="color:#FDE68A;">Paraná</div><div class="pd">Curitiba (6ª maior cidade do Brasil), Maringá, Londrina. Alto IDH, forte agro + indústria. Empresário valoriza seriedade.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="scripts">
+
+<!-- 12 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">12</div>
+      <div class="sti">
+        <h2>São Paulo Capital: O Ritmo Daqui Não Espera</h2>
+        <p>Framework: Identity Hook · orgulho paulistano + urgência de velocidade</p>
+        <div class="fw-badge">🧠 Identity + Urgency · fala pro ego do empresário SP</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta · SP Capital</span>
+      <span class="b bd">30 seg</span>
+      <span class="b bs">Geográfico · Identidade</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 4s · hook</div>
+        <div class="rlbl hook">🎣 Identity Hook — orgulho local</div>
+        <div class="rt hi">"São Paulo não para. E empresário que opera aqui não pode ter crédito lento."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">5 – 18s · contexto + solução</div>
+        <div class="rlbl dev">⚡ Contexto SP</div>
+        <div class="rt">"São Paulo concentra mais de 30% do PIB do Brasil. Os negócios aqui movem rápido — e crédito caro ou burocrático custa mais caro do que a taxa em si. Na Lume Finance, a gente usa seu imóvel como garantia pra liberar capital com taxa a partir de 0,89% ao mês. Sem ir ao banco. Sem esperar meses."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">19 – 26s · credencial</div>
+        <div class="rlbl proof">✅ Credencial</div>
+        <div class="rt">"A gente já atendeu empresários de São Paulo capital e de todo o interior. Conhecemos o ritmo daqui."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">27 – 30s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel em São Paulo? Preenche o formulário — a gente analisa e te liga."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen abertura</div><div class="ndsc">"🏙️ SÃO PAULO" em destaque por 1.5s antes do hook começar. Reforça localização para o algoritmo e cria reconhecimento imediato.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">"São Paulo não para"</div><div class="ndsc">Dito com ritmo acelerado — entrega que espelha o ritmo da cidade. Esse é o sinal que soa verdadeiro para o empresário paulistano.</div></div></div>
+      <div class="ni"><div class="nico e">🔄</div><div><div class="ntit">Variações interior SP</div><div class="ndsc">Gravar versões: "Campinas não para", "Ribeirão não para", "São José dos Campos não para". Mesma estrutura — cada uma roda segmentada para sua cidade.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Conexão geográfica + identidade. O empresário paulistano tem orgulho do ritmo da cidade — esse hook ressoa antes mesmo de entender o que está sendo vendido.</div></div>
+</div>
+
+<!-- 13 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">13</div>
+      <div class="sti">
+        <h2>Interior de SP: Campinas, Ribeirão, SJC, Sorocaba</h2>
+        <p>Framework: Regional Pride + oportunidade de valorização imobiliária</p>
+        <div class="fw-badge">🧠 Regional Pride · empresário do interior se sente reconhecido</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta · Interior SP</span>
+      <span class="b bd">35 seg</span>
+      <span class="b bs">Regional · Educativo</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 6s · hook</div>
+        <div class="rlbl hook">🎣 Nomes das cidades como hook</div>
+        <div class="rt hi">"Campinas. Ribeirão Preto. São José dos Campos. Sorocaba. O interior de SP cresceu muito — e com ele, o valor dos imóveis também."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">7 – 22s · oportunidade</div>
+        <div class="rlbl dev">⚡ Oportunidade</div>
+        <div class="rt">"Se você tem um imóvel nessas cidades, você tem um ativo valorizado nas mãos — e pode usá-lo pra gerar crédito real pro seu negócio. Na Lume Finance, a gente libera até 60% do valor do imóvel. Residencial, comercial, em seu nome ou na empresa."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">23 – 29s · prova</div>
+        <div class="rlbl proof">✅ Alcance</div>
+        <div class="rt">"A gente já fez operações em todo o estado de São Paulo — interior e capital. O processo é o mesmo, rápido e sem complicação."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">30 – 35s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel no interior de São Paulo? Preenche o formulário."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">Cidades na tela — sequência</div><div class="ndsc">"Campinas · Ribeirão Preto · SJC · Sorocaba" aparecendo uma a uma na tela durante o hook. Quem mora em qualquer uma dessas cidades para imediatamente.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom</div><div class="ndsc">"O interior cresceu muito" — dito com genuíno reconhecimento e orgulho, não condescendência. O empresário do interior tem muito orgulho da própria região.</div></div></div>
+      <div class="ni"><div class="nico e">🎯</div><div><div class="ntit">Campanhas individuais</div><div class="ndsc">Campinas (tech), Ribeirão (agro+saúde), SJC (aeroespacial), Sorocaba (indústria) — cada uma com campanha e criativo específico para o setor dominante da cidade.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Empresários do interior raramente são impactados por fintechs de crédito — campo aberto. Sentir que a Lume "conhece" a região deles cria confiança diferenciada.</div></div>
+</div>
+
+<!-- 14 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">14</div>
+      <div class="sti">
+        <h2>Minas Gerais: BH, Uberlândia e o Triângulo</h2>
+        <p>Framework: Data-backed Pride · estado rico, empresário sólido</p>
+        <div class="fw-badge">🧠 Social Proof + Geography · orgulho de MG + dado factual</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta · LinkedIn MG</span>
+      <span class="b bd">40 seg</span>
+      <span class="b bs">Regional · Autoridade</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 6s · hook</div>
+        <div class="rlbl hook">🎣 Geography + Bold Claim</div>
+        <div class="rt hi">"Empresário em Minas Gerais — BH, Uberlândia ou no Triângulo — se você tem um imóvel, você tem mais crédito disponível do que imagina."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">7 – 25s · contexto + solução</div>
+        <div class="rlbl dev">⚡ Contexto MG</div>
+        <div class="rt">"Minas é um dos estados mais ricos do Brasil — indústria forte, agronegócio, tecnologia. O empresário mineiro constrói patrimônio sólido. E é exatamente esse patrimônio — o imóvel — que a Lume Finance usa pra liberar crédito de verdade. Até 60% do valor, taxa a partir de 0,89% ao mês."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">26 – 34s · dado</div>
+        <div class="rlbl proof">✅ Dado factual</div>
+        <div class="rt">"Uberlândia está entre as 13 cidades mais procuradas por investidores no Brasil — à frente de várias capitais. O mercado mineiro é forte. A gente está aqui pra servir esse mercado."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">35 – 40s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel em Minas? Preenche o formulário. A Lume entra em contato."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">On-screen</div><div class="ndsc">"BH · Uberlândia · Triângulo Mineiro" no hook. O dado sobre Uberlândia aparece em destaque — é o momento de maior credibilidade do vídeo.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom de respeito</div><div class="ndsc">"Minas é um dos estados mais ricos do Brasil" — dito com respeito genuíno. O mineiro tem orgulho profundo da terra. Isso não pode soar forçado.</div></div></div>
+      <div class="ni"><div class="nico e">🌾</div><div><div class="ntit">Versão Triângulo Agro</div><div class="ndsc">Versão específica citando imóvel rural, Uberlândia, Uberaba, Patos de Minas — o agronegócio do Triângulo tem imóveis rurais de alto valor. Alto ticket potencial.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">MG é o 2º estado em municípios bilionários. Empresários com imóvel comercial ou rural — perfil ideal para operações acima de R$300K. Uberlândia especialmente sub-explorada por fintechs.</div></div>
+</div>
+
+<!-- 15 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">15</div>
+      <div class="sti">
+        <h2>Espírito Santo: A Praça Que Ninguém Está Olhando</h2>
+        <p>Framework: First-Mover + Regional Pride · ES como oportunidade de baixo CPL</p>
+        <div class="fw-badge">🧠 Underdog Pride · capixaba tem orgulho de ser subestimado</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta · ES</span>
+      <span class="b bd">35 seg</span>
+      <span class="b bs">Regional · Qualificação</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Bold Statement — reconhecimento inesperado</div>
+        <div class="rt hi">"O Espírito Santo tem um dos melhores ambientes de negócios do Brasil. E os empresários capixabas com imóvel podem acessar um crédito que a maioria ainda não conhece."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 22s · oportunidade</div>
+        <div class="rlbl dev">⚡ Contexto ES</div>
+        <div class="rt">"Vitória, Vila Velha, Serra, Linhares — o mercado imobiliário no ES valorizou muito nos últimos anos. Esse imóvel que você tem vale mais do que você imagina — e pode gerar capital real pro seu negócio. Na Lume Finance, liberamos até 60% do valor do imóvel com taxa a partir de 0,89% ao mês."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">23 – 30s · dado</div>
+        <div class="rlbl proof">✅ Credencial ES</div>
+        <div class="rt">"O ES tem um dos maiores PIB per capita do Brasil. Conhecemos o tamanho do empresário capixaba."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">31 – 35s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel no Espírito Santo? Preenche o formulário. A gente analisa e entra em contato."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">Cidades na tela</div><div class="ndsc">"Vitória · Vila Velha · Serra · Linhares" durante o desenvolvimento. Quem é do ES reconhece o estado sendo valorizado — e para para ouvir.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom</div><div class="ndsc">"Melhor ambiente de negócios do Brasil" é fato reconhecido. Dizer com convicção. O capixaba tem orgulho do desenvolvimento do estado — use isso como âncora emocional.</div></div></div>
+      <div class="ni"><div class="nico p">🎯</div><div><div class="ntit">Oportunidade de CPL</div><div class="ndsc">ES é praça sub-explorada por fintechs de home equity. Menor competição = CPL mais baixo com mesmo perfil de lead. Excelente para testes de escala.</div></div></div>
+      <div class="ni"><div class="nico e">🌿</div><div><div class="ntit">Versão Norte ES</div><div class="ndsc">Norte do ES (Linhares, Colatina, São Mateus) tem forte economia cafeeira — imóveis rurais com alto valor. Versão específica para produtor rural capixaba.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Menor saturação de ads de home equity no ES = CPL mais baixo com mesma qualidade de lead. Ser o primeiro a se posicionar nessa praça cria lembrança de marca com CAC baixo.</div></div>
+</div>
+
+<!-- 16 -->
+<div class="sc">
+  <div class="sch">
+    <div class="sch-l">
+      <div class="snum snum-o">16</div>
+      <div class="sti">
+        <h2>Paraná: Curitiba, Maringá, Londrina e o Agro</h2>
+        <p>Framework: Data Pride + Rational Appeal · empresário do Sul valoriza fato sobre emoção</p>
+        <div class="fw-badge">🧠 Rational Hook · Sul quer dado, não argumento emocional</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="b bp">Meta + LinkedIn · PR</span>
+      <span class="b bd">35 seg</span>
+      <span class="b bs">Regional · Dados</span>
+    </div>
+  </div>
+  <div class="scb">
+    <div class="col-s">
+      <div class="collbl">Roteiro</div>
+      <div class="rb">
+        <div class="timing">0 – 5s · hook</div>
+        <div class="rlbl hook">🎣 Contrast + Data Hook</div>
+        <div class="rt hi">"Curitiba é a 6ª cidade mais rica do Brasil. E ainda assim, poucos empresários paranaenses sabem usar o próprio patrimônio a favor do negócio."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">6 – 22s · oportunidade + solução</div>
+        <div class="rlbl dev">⚡ Contexto PR</div>
+        <div class="rt">"O Paraná tem o 6º maior PIB do Brasil — agronegócio, indústria, tecnologia. Empresário paranaense constrói, investe, tem imóvel. Esse imóvel pode gerar crédito real com taxa a partir de 0,89% ao mês, sem vender o bem. Na Lume Finance, a gente estrutura operações de 50 mil a mais de 1 milhão de reais."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">23 – 30s · credencial</div>
+        <div class="rlbl proof">✅ Credencial</div>
+        <div class="rt">"A gente não promete milagre — promete o processo mais eficiente do mercado. Transparência em cada etapa. Você sabe exatamente onde a operação está."</div>
+      </div>
+      <div class="rb">
+        <div class="timing">31 – 35s · ação</div>
+        <div class="rlbl cta">📲 CTA</div>
+        <div class="rt hi">"Tem imóvel no Paraná? Preenche o formulário. Sem compromisso — a gente analisa e entra em contato."</div>
+      </div>
+    </div>
+    <div class="col-n">
+      <div class="collbl">Direção</div>
+      <div class="ni"><div class="nico y">📊</div><div><div class="ntit">Dado factual no hook</div><div class="ndsc">"6ª cidade mais rica do Brasil" sobre Curitiba é factual — aparece na tela enquanto fala. O empresário do Sul para quando vê dado concreto sobre a própria cidade.</div></div></div>
+      <div class="ni"><div class="nico d">🎬</div><div><div class="ntit">Tom Sul</div><div class="ndsc">Menos emoção, mais fato. O empresário paranaense valoriza objetividade e entrega. Evitar excessos emocionais — manter direto, sério, competente.</div></div></div>
+      <div class="ni"><div class="nico e">🌾</div><div><div class="ntit">Versão Agro PR</div><div class="ndsc">Interior PR (Cascavel, Ponta Grossa, Guarapuava) — forte em agro. Versão com "imóvel rural" e "propriedade" no hook. Alto ticket potencial.</div></div></div>
+      <div class="ni"><div class="nico p">💼</div><div><div class="ntit">LinkedIn Curitiba</div><div class="ndsc">Curitiba tem forte presença corporativa no LinkedIn. Campanha B2B segmentada para gestores financeiros e donos de empresa curitibanos pode trazer leads de R$500K+.</div></div></div>
+    </div>
+  </div>
+  <div class="os"><div class="olbl">Objetivo</div><div class="otxt">Maringá e Londrina têm forte agro + comércio com imóveis rurais e comerciais de alto valor. Curitiba tem o perfil corporativo mais alto do Sul. Três perfis distintos, um roteiro base que escala.</div></div>
+</div>
+
+</div><!-- /scripts série 3 -->
+
+<footer>
+  <p>Lume Finance · 16 Roteiros · Série Ads 2026 · Meta Ads &amp; LinkedIn · SP · MG · ES · PR</p>
+  <p>lumefinance.com.br</p>
+</footer>
+
+</body>
+</html>
